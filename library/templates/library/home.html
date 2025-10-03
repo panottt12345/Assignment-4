@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --secondary: #f0f4f8;
+            --text-dark: #333;
+            --text-light: #666;
+            --bg: #f9fafb;
+            --white: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            margin: 40px auto 30px;
+            padding: 0 15px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        header p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 15px 40px;
+            display: grid;
+            gap: 30px;
+        }
+
+        section {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            transition: transform 0.2s ease;
+        }
+
+        section:hover {
+            transform: translateY(-3px);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            border-left: 5px solid var(--primary);
+            padding-left: 10px;
+        }
+
+        .book-card {
+            background: var(--secondary);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: background 0.2s ease;
+        }
+
+        .book-card:hover {
+            background: #e4ebf1;
+        }
+
+        .book-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .book-meta {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .categories-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .category-tag {
+            background: var(--primary);
+            color: white;
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 20px;
+        }
+
+        ul.category-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        ul.category-list li {
+            background: var(--secondary);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .empty-message {
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            .book-card {
+                padding: 12px 15px;
+            }
+
+            .book-title {
+                font-size: 1rem;
+            }
+
+            .book-meta, 
+            .category-tag,
+            ul.category-list li {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📚Library</h1>
+        <p>Browse the collection of books and categories</p>
+    </header>
+
+    <div class="container">
+
+        <section>
+            <h2>Books</h2>
+            {% for book in books %}
+            <div class="book-card">
+                <div class="book-title">{{ book.title }}</div>
+                <div class="book-meta">Author: {{ book.author.name }}</div>
+                <div class="book-meta">Published: {{ book.published }}</div>
+                <div class="categories-list">
+                    {% for cat in book.categories.all %}
+                        <span class="category-tag">{{ cat.name }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% empty %}
+            <p class="empty-message">No books available.</p>
+            {% endfor %}
+        </section>
+
+        <section>
+            <h2>Categories</h2>
+            <ul class="category-list">
+            {% for category in categories %}
+                <li>{{ category.name }}</li>
+            {% empty %}
+                <li class="empty-message">No categories available.</li>
+            {% endfor %}
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>
+        Developed by <span>Rolin Ian Cayanong Sugbo</span>  
+        | EVSU - Eastern Visayas State University
+    </footer>
+
+</body>
+</html>
